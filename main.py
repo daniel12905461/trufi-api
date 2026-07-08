@@ -47,6 +47,7 @@ async def websocket_endpoint(websocket: WebSocket):
             data = await websocket.receive_text()
             await manager.send_personal_message(f"Tú dijiste: {data}", websocket)
             await manager.broadcast(f"Alguien dijo: {data}")
+            print(f"Mensaje recibido: {data}")
     except WebSocketDisconnect:
         manager.disconnect(websocket)
         await manager.broadcast("Un cliente se desconectó")
